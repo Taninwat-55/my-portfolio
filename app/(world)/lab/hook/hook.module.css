@@ -1,0 +1,342 @@
+/* LAB (2026-12-17): the hook hero. Reads the world's tokens like home. */
+
+/* ─── Lab switcher (not part of the design) ──────────────────────────────── */
+
+.lab {
+  position: fixed;
+  z-index: 50;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab span {
+  padding: 0 6px;
+  color: var(--muted);
+}
+
+.lab a {
+  padding: 6px 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab a[aria-current="page"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+
+/* Phone: who → hook → the work → nudge, status, doors.
+   Desktop: who, hook and doors on the left five columns; the work playing
+   on the right seven, as big as the screen allows. */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  column-gap: var(--gutter);
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--unit) * 10) var(--margin) calc(var(--unit) * 5);
+}
+
+.who {
+  grid-column: 1 / -1;
+  margin: 0 0 calc(var(--unit) * 2);
+  font-family: var(--world-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+}
+
+.who em {
+  font-family: var(--font-instrument-serif-italic), var(--world-display);
+}
+
+.role {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hook {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--world-display);
+  font-size: clamp(40px, 11vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hookLine {
+  display: block;
+}
+
+.hookSecond {
+  font-family: var(--font-instrument-serif-italic), var(--world-display);
+  font-style: italic;
+  color: var(--signal);
+}
+
+.reelPlace {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--unit) * 3);
+}
+
+.intro {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--unit) * 3);
+}
+
+.nudge {
+  margin: 0 0 calc(var(--unit) * 2);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    /* Spare height goes to the first and last rows, so the left group
+       stays together and centred beside the reel. */
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
+
+  .who {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+  }
+
+  .hook {
+    grid-column: 1 / span 5;
+    grid-row: 3;
+    font-size: clamp(44px, 4.6vw, 88px);
+  }
+
+  .intro {
+    grid-column: 1 / span 5;
+    grid-row: 4;
+    align-self: start;
+    margin-top: calc(var(--unit) * 5);
+  }
+
+  .reelPlace {
+    grid-column: 6 / -1;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* ─── The reel ───────────────────────────────────────────────────────────── */
+
+.reel {
+  margin: 0;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 638;
+  border: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 280ms var(--ease-reveal);
+}
+
+.poster[data-on="false"],
+.video[data-on="false"] {
+  opacity: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px calc(var(--unit) * 1.5);
+  align-items: baseline;
+  margin-top: calc(var(--unit) * 1.5);
+}
+
+.count,
+.note {
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.captionLink {
+  font-family: var(--world-display);
+  font-size: 22px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.captionLink:hover {
+  color: var(--signal);
+}
+
+.controls {
+  display: flex;
+  gap: calc(var(--unit) * 1.5);
+  align-items: center;
+  margin-top: var(--unit);
+}
+
+.steps {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+}
+
+/* A 44px tap target around a 2px line. */
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.fill[data-static="true"] {
+  transform: scaleX(1);
+}
+
+.fill[data-running] {
+  animation: fill linear forwards;
+  animation-play-state: paused;
+}
+
+.fill[data-running="true"] {
+  animation-play-state: running;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pause {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pause:hover {
+  color: var(--fg);
+}
+
+.step:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ─── C's payoff: the loop closes ────────────────────────────────────────── */
+
+.payoff {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  column-gap: var(--gutter);
+  padding: calc(var(--unit) * 20) var(--margin) 0;
+}
+
+.payoffKicker,
+.payoffText,
+.payoffSmall {
+  grid-column: 1 / -1;
+}
+
+.payoffKicker {
+  margin: 0 0 calc(var(--unit) * 3);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.payoffText {
+  margin: 0;
+  font-family: var(--world-display);
+  font-size: clamp(30px, 4.2vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.payoffSmall {
+  margin: calc(var(--unit) * 4) 0 0;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .payoffKicker,
+  .payoffText {
+    grid-column: 2 / span 9;
+  }
+
+  .payoffSmall {
+    grid-column: 2 / span 6;
+  }
+}
