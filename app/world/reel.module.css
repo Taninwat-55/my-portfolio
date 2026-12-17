@@ -23,31 +23,61 @@
   transition: opacity 280ms var(--ease-reveal);
 }
 
+/* Every poster after the first sits 1px inside the frame (hidden by the
+   border). Chrome counts a later, larger image as a new LCP until the
+   visitor interacts, and Racha's poster painted 0.3% larger than Lumina's,
+   so the reel's second cut moved LCP from 2.4 s to 10.7 s in a throttled
+   phone run (2026-12-17). The video too: Chrome counts its frames, and at
+   full size it took LCP at 11.5 s. Slightly smaller can never be the
+   largest. */
+.poster[data-first="false"],
+.video {
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+}
+
 .poster[data-on="false"],
 .video[data-on="false"] {
   opacity: 0;
 }
 
+/* A fixed shape: count and name on the first line, the note on the second,
+   neither wrapping. Its height never changes between projects or when the
+   fonts land, so the centred hero never shifts (CLS was 0.24 when it
+   wrapped by name length). */
 .caption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px calc(var(--unit) * 1.5);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--unit) * 1.5);
   align-items: baseline;
   margin-top: calc(var(--unit) * 1.5);
+  white-space: nowrap;
 }
 
 .count,
 .note {
   font-family: var(--world-mono);
   font-size: 11px;
+  line-height: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
+.note {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .captionLink {
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--world-display);
   font-size: 22px;
+  line-height: 28px;
   color: var(--fg);
   text-decoration: none;
 }

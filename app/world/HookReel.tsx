@@ -112,6 +112,7 @@ export function HookReel({ items, className }: { items: ReelItem[]; className?: 
               key={it.id}
               className={styles.poster}
               data-on={n === i}
+              data-first={n === 0}
               src={it.poster.src}
               srcSet={it.poster.srcSet}
               sizes="(min-width: 900px) 55vw, 100vw"
