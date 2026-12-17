@@ -48,11 +48,21 @@
    wrapped by name length). */
 .caption {
   display: grid;
+  flex: 1;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: calc(var(--unit) * 1.5);
   align-items: baseline;
-  margin-top: calc(var(--unit) * 1.5);
+  min-width: 0;
   white-space: nowrap;
+}
+
+/* Caption and Pause side by side. Pause (44px) is shorter than the
+   two-line caption (48px), so its arrival never changes the height. */
+.head {
+  display: flex;
+  gap: var(--unit);
+  align-items: flex-start;
+  margin-top: calc(var(--unit) * 1.5);
 }
 
 .count,
@@ -86,18 +96,11 @@
   color: var(--signal);
 }
 
-.controls {
-  display: flex;
-  gap: calc(var(--unit) * 1.5);
-  align-items: center;
-  margin-top: var(--unit);
-}
-
+/* The full row: at 390px each step is about 40px wide, 44px tall. */
 .steps {
   display: flex;
-  flex: 1;
   gap: 6px;
-  margin: 0;
+  margin: var(--unit) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -147,6 +150,7 @@
 }
 
 .pause {
+  flex: none;
   min-width: 44px;
   height: 44px;
   padding: 0 4px;
