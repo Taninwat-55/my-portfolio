@@ -2,31 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cases, leadCaseIds, personalInfo, siteContent } from "@/app/data";
 import { GridLines } from "@/app/world/GridLines";
+import { HookReel, type ReelItem } from "@/app/world/HookReel";
 import { SmoothScroll } from "@/app/world/SmoothScroll";
 import { WorldFooter } from "@/app/world/WorldFooter";
 import { WorldNav } from "@/app/world/WorldNav";
 import { WorldShell } from "@/app/world/WorldShell";
 import { AskSiteLazy } from "@/app/world/AskSiteLazy";
+import { worldImage } from "@/app/world/worldImage";
 import { Door } from "@/app/world/effects/crystallize/Door";
 import { Hall } from "@/app/world/effects/crystallize/Hall";
-import { Loader } from "@/app/world/effects/crystallize/Loader";
-import { Reveal } from "@/app/world/effects/crystallize/Reveal";
-import { Scramble } from "@/app/world/effects/crystallize/Scramble";
 import styles from "./home.module.css";
 
 /**
- * The homepage, in the Crystallize world. It grew out of the /lab/crystallize
- * prototype and replaced the Stack home on 2026-10-25. Title, description and
- * JSON-LD come from the root layout; the world's code only enhances HTML that
- * is already complete without JS.
+ * The homepage, in the Crystallize world.
  *
- * Hero (plain nav, what and where in one label, the name small above two
- * large roles, availability, two doors, the work cycling in glyphs) →
- * statement → door →
- * the glyph hall (the work) → close.
+ * The hook (Ice, 2026-12-17): a visitor decides in seconds, so the first
+ * screen opens a question and shows the work moving, with no loader in front.
+ * Hero ("Six projects. None of them look alike.", the reel, two doors) →
+ * door → the glyph hall (the evidence) → the payoff that answers the hero's
+ * question → close.
  *
- * Posters are the projects' real screenshots until the clips exist (Ice,
- * 2026-10-25).
+ * Title, description and JSON-LD come from the root layout; the world's code
+ * only enhances HTML that is already complete without JS.
  */
 export const metadata: Metadata = {
   // English only since 2026-10-25: /th, /sv and /da redirect here, so no
@@ -39,17 +36,38 @@ export const metadata: Metadata = {
 const STATEMENT =
   "Most of building good software is judgment: what is worth building, what to cut, and how it should feel when it is done.";
 
-const lead = leadCaseIds.flatMap((id) =>
-  cases.filter((c) => c.id === id),
-);
-const slides = lead.map((c) => ({ src: c.images[0], title: c.title }));
-const projects = lead.map((c) => ({ id: c.id, title: c.title, sub: c.sub, tag: c.tag, image: c.images[0], clip: c.clip }));
+// Short labels for the reel. Concepts say so: there is no client behind them.
+const NOTES: Record<string, string> = {
+  trailr: "AI video startup, platform redesign",
+  bevisly: "Skill-proof product",
+  mockmate: "AI interview practice",
+  racha: "Client site, wellness studio",
+  lumina: "Harbour bathhouse, concept",
+  saep: "Thai chef's table, concept",
+};
 
+// The reel's order is not the hall's. Its first frame carries the
+// first-glance verdict, so it opens on the calmest, most striking screen
+// (Lumina), then the client site, then range. Busy product UI comes later.
+const REEL_ORDER = ["lumina", "racha", "saep", "trailr", "mockmate", "bevisly"];
+
+const lead = leadCaseIds.flatMap((id) => cases.filter((c) => c.id === id));
+
+const reel: ReelItem[] = REEL_ORDER.flatMap((id) => lead.filter((c) => c.id === id)).map((c) => {
+  const poster = c.clip
+    ? {
+        src: `/world/${c.id}/clip-poster.webp`,
+        srcSet: `/world/${c.id}/clip-poster-720.webp 720w, /world/${c.id}/clip-poster.webp 1280w`,
+      }
+    : worldImage(c.images[0]);
+  return { id: c.id, title: c.title, note: NOTES[c.id] ?? c.tag, poster, clip: c.clip };
+});
+
+const projects = lead.map((c) => ({ id: c.id, title: c.title, sub: c.sub, tag: c.tag, image: c.images[0], clip: c.clip }));
 
 export default function Home() {
   return (
     <WorldShell>
-      <Loader />
       <SmoothScroll />
 
       <main id="main-content">
@@ -59,43 +77,37 @@ export default function Home() {
           <section className={styles.hero} aria-label="Introduction">
             <WorldNav workHref="#work-title" home className={styles.heroNav} />
 
-            {/* Ice, 2026-10-25: no explanatory line under the roles; they say
-                what he does. What and where live in this one quiet label.
-                (The game design degree belongs on the About page.) */}
-            <p className={styles.where}>Design and engineering from Copenhagen, Denmark</p>
-
-            {/* The roles lead; the name sits above them, smaller (Ice,
-                2026-10-25). All of it is the heading, so search and screen
-                readers get "Taninwat Kaewpankan (Ice), Full-stack Engineer,
-                Creative Developer". roleLabel stays "Full-stack Engineer" for
-                the CV, metadata and search. */}
-            <h1 className={styles.headline}>
-              <span className={styles.name}>
-                {personalInfo.name} <em>({personalInfo.nickname})</em>
-                <span className="sr-only">,</span>
-              </span>
-              <Scramble as="span" className={styles.line} text={siteContent.roleLabel} trigger="loader" />
+            {/* The h1 is who he is, so search and screen readers start with
+                the name; the hook below is the large line people read. */}
+            <h1 className={styles.who}>
+              {personalInfo.name} <em>({personalInfo.nickname})</em>
               <span className="sr-only">,</span>
-              <Scramble as="span" className={styles.line} text="Creative Developer" trigger="loader" />
+              <span className={styles.role}>{siteContent.roleLabel} and creative developer, Copenhagen</span>
             </h1>
 
+            {/* An open loop: the payoff after the hall answers it. */}
+            <p className={styles.hook}>
+              <span className={styles.hookLine}>Six projects.</span>{" "}
+              <span className={`${styles.hookLine} ${styles.hookSecond}`}>None of them look alike.</span>
+            </p>
+
+            <HookReel items={reel} className={styles.reelPlace} />
+
             <div className={styles.intro}>
+              <p className={styles.nudge}>
+                Scroll to see why. <span aria-hidden="true">↓</span>
+              </p>
               <p className={styles.status}>Open to full-time roles and client projects</p>
+              {/* Clients first (Ice, 2026-12-17); recruiters one glance away. */}
               <div className={styles.ctas}>
-                <Link className={styles.ctaPrimary} href="/about">
-                  Hire me <span aria-hidden="true">→</span>
-                </Link>
-                <Link className={styles.ctaSecondary} href="/services">
+                <Link className={styles.ctaPrimary} href="/services">
                   Build my website <span aria-hidden="true">→</span>
+                </Link>
+                <Link className={styles.ctaSecondary} href="/about">
+                  Hire me <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
-
-            <Reveal className={styles.band} slides={slides} trigger="hero" wide sizes="(min-width: 900px) 50vw, 100vw" />
-          </section>
-
-          <section className={styles.statement} aria-label="How I work">
-            <Scramble className={styles.statementText} text={STATEMENT} trigger="scroll" />
           </section>
         </div>
 
@@ -104,21 +116,33 @@ export default function Home() {
         <div data-tone="ink" className={styles.inside}>
           <Hall projects={projects} />
 
+          {/* The loop closes. Real reasons from real projects only. */}
+          <section className={styles.payoff} aria-labelledby="why-title">
+            <h2 id="why-title" className={styles.payoffKicker}>
+              Why none of them look alike
+            </h2>
+            <p className={styles.payoffText}>
+              Lumina is slow and quiet, because people go to a sauna to slow down. Trailr is dense,
+              because film marketers work in it all day. Each design starts from the people who will
+              use it.
+            </p>
+            <p className={styles.payoffSmall}>{STATEMENT}</p>
+          </section>
+
           <section className={styles.close} aria-labelledby="close-title">
             <h2 id="close-title" className={styles.closeTitle}>
               What brings you here?
             </h2>
             <ul className={styles.doors}>
               <li>
-                <Link href="/about">Hire me</Link>
+                <Link href="/services">Build mine</Link>
               </li>
               <li>
-                <Link href="/services">Build mine</Link>
+                <Link href="/about">Hire me</Link>
               </li>
             </ul>
             <AskSiteLazy className={styles.askSite} />
           </section>
-
         </div>
       </main>
 

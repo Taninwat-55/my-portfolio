@@ -1,5 +1,6 @@
 /* The homepage's layout. Everything reads the world's tokens; the shell
-   (colours, links, nav, footer) is app/world/world.module.css. */
+   (colours, links, nav, footer) is app/world/world.module.css, the reel's
+   own styles are app/world/reel.module.css. */
 
 .outside,
 .inside {
@@ -8,30 +9,18 @@
   color: var(--fg);
 }
 
-.kicker {
-  margin: 0 0 var(--unit);
-  font-family: var(--world-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 
-/* A plain nav row (in the page, not sticky); where, as a small label; the
-   name small; the two roles large, filling the left half; then one line of
-   what he does, availability and two doors, with the work monitor beside.
-   No info-cell strip: Ice found one read as a dashboard (2026-10-25). */
+/* The hook (2026-12-17). Phone: who, the hook, the work, then the nudge,
+   status and doors, all in the first screen. Desktop: who, hook and doors
+   on the left five columns, centred as a group; the work playing on the
+   right seven, as large as the screen allows. */
 .hero {
   position: relative;
   z-index: 1;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
   column-gap: var(--gutter);
-  /* One full screen, content centred in it: the statement starts below
-     the fold instead of peeking in half-scrambled (Ice, 2026-10-25). */
   align-content: center;
   min-height: 100vh;
   min-height: 100svh;
@@ -47,10 +36,26 @@
   left: var(--margin);
 }
 
-
-.where {
+/* The h1: the name, with the role under it as a quiet label. */
+.who {
   grid-column: 1 / -1;
   margin: 0 0 calc(var(--unit) * 2);
+  font-family: var(--world-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* "(Ice)" in the serif's real italic, a separate face that is not
+   preloaded (app/world/fonts.ts); until it lands, the browser slants the
+   upright one. */
+.who em {
+  font-family: var(--font-instrument-serif-italic), var(--world-display);
+}
+
+.role {
+  display: block;
+  margin-top: 6px;
   font-family: var(--world-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -58,46 +63,40 @@
   color: var(--muted);
 }
 
-.headline {
+.hook {
   grid-column: 1 / -1;
   margin: 0;
-  font-weight: 400;
-}
-
-.name {
-  display: block;
-  margin-bottom: calc(var(--unit) * 1.5);
   font-family: var(--world-display);
-  font-size: clamp(24px, 2.2vw, 34px);
-  line-height: 1.1;
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* "(Ice)" in the serif's real italic, a separate face that is not
-   preloaded (app/world/fonts.ts); until it lands, the browser slants the
-   upright one. */
-.name em {
+.hookLine {
+  display: block;
+}
+
+.hookSecond {
   font-family: var(--font-instrument-serif-italic), var(--world-display);
+  font-style: italic;
+  color: var(--signal);
 }
 
-/* Sized so the longer role, "Full-stack Engineer" (6.229 em in Instrument
-   Serif, measured), exactly fills its columns: the full width on a phone,
-   the left six columns on desktop, ending where the work monitor starts.
-   The hero is the container, so 1cqi is 1% of its content width W:
-     phone, 4 columns:   W            → 100cqi / 6.3 ≈ 15.8cqi
-     desktop, 6 of 12:   W/2 - 12px   → (50cqi - 12px) / 6.3
-   A vw size can't do this: the gutters are fixed pixels, so a size that fit
-   at 1400px overflowed at 1920. Rounded down a hair for safety. */
-.line {
-  display: block;
-  font-family: var(--world-display);
-  font-size: 15.8cqi;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+.reelPlace {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--unit) * 3);
 }
 
 .intro {
   grid-column: 1 / -1;
-  margin-top: calc(var(--unit) * 4);
+  margin-top: calc(var(--unit) * 3);
+}
+
+.nudge {
+  margin: 0 0 calc(var(--unit) * 2);
+  font-size: 15px;
+  color: var(--muted);
 }
 
 .status {
@@ -159,54 +158,66 @@
   color: var(--bg);
 }
 
-.band {
-  grid-column: 1 / -1;
-  margin-top: calc(var(--unit) * 5);
-}
-
-/* Desktop: where and the heading on top; under the heading the line and
-   the doors; the work monitor beside the roles. */
 @media (min-width: 900px) {
   .hero {
-    grid-template-rows: auto auto auto;
+    /* Spare height goes to the first and last rows, so the left group
+       stays together and centred beside the reel. */
+    grid-template-rows: 1fr auto auto auto 1fr;
   }
 
-  .line {
-    font-size: calc((50cqi - 12px) / 6.3);
-  }
-
-  .headline {
-    grid-column: 1 / span 6;
+  .who {
+    grid-column: 1 / span 5;
     grid-row: 2;
+  }
+
+  .hook {
+    grid-column: 1 / span 5;
+    grid-row: 3;
+    font-size: clamp(44px, 4.6vw, 88px);
   }
 
   .intro {
     grid-column: 1 / span 5;
-    grid-row: 3;
+    grid-row: 4;
     margin-top: calc(var(--unit) * 5);
   }
 
-  .band {
-    grid-column: 7 / -1;
-    grid-row: 2 / span 2;
+  .reelPlace {
+    grid-column: 6 / -1;
+    grid-row: 1 / -1;
     align-self: center;
     margin-top: 0;
   }
 }
 
-/* ─── Statement ──────────────────────────────────────────────────────────── */
+/* ─── Payoff: the hero's question, answered after the hall ───────────────── */
 
-.statement {
+.payoff {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
   column-gap: var(--gutter);
-  padding: calc(var(--unit) * 20) var(--margin) calc(var(--unit) * 24);
+  padding: calc(var(--unit) * 20) var(--margin) 0;
 }
 
-.statementText {
+.payoffKicker,
+.payoffText,
+.payoffSmall {
   grid-column: 1 / -1;
+}
+
+.payoffKicker {
+  margin: 0 0 calc(var(--unit) * 3);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.payoffText {
   margin: 0;
   font-family: var(--world-display);
   font-size: clamp(30px, 4.2vw, 60px);
@@ -214,9 +225,22 @@
   letter-spacing: -0.01em;
 }
 
+.payoffSmall {
+  margin: calc(var(--unit) * 4) 0 0;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 @media (min-width: 900px) {
-  .statementText {
+  .payoffKicker,
+  .payoffText {
     grid-column: 2 / span 9;
+  }
+
+  .payoffSmall {
+    grid-column: 2 / span 6;
   }
 }
 

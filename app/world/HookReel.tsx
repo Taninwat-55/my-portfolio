@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useWorldMode } from "@/app/world/useWorldMode";
-import styles from "./hook.module.css";
+import { useWorldMode } from "./useWorldMode";
+import styles from "./reel.module.css";
 
 export type ReelItem = {
   id: string;
@@ -19,9 +19,10 @@ const CLIP_MS = 5000;
 const STILL_MS = 3500;
 
 /**
- * Lab prototype (2026-12-17): the hero shows the work moving in the first
- * screen instead of behind the door. One <video>, one project at a time, so
- * only the clip on screen is ever downloaded.
+ * The homepage hero's reel (2026-12-17): the work plays in the first screen
+ * instead of only behind the door, because a visitor decides in seconds.
+ * One <video>, one project at a time, so only the clip on screen is ever
+ * downloaded.
  *
  * The poster <img> paints with the HTML (it is the LCP); the video starts
  * only after the page's load event, then fades in over the poster once it is

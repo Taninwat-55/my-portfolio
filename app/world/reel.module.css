@@ -1,0 +1,141 @@
+/* The hero reel (HookReel): the work playing in the first screen. */
+
+.reel {
+  margin: 0;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 638;
+  border: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 280ms var(--ease-reveal);
+}
+
+.poster[data-on="false"],
+.video[data-on="false"] {
+  opacity: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px calc(var(--unit) * 1.5);
+  align-items: baseline;
+  margin-top: calc(var(--unit) * 1.5);
+}
+
+.count,
+.note {
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.captionLink {
+  font-family: var(--world-display);
+  font-size: 22px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.captionLink:hover {
+  color: var(--signal);
+}
+
+.controls {
+  display: flex;
+  gap: calc(var(--unit) * 1.5);
+  align-items: center;
+  margin-top: var(--unit);
+}
+
+.steps {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+}
+
+/* A 44px tap target around a 2px line. */
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.fill[data-static="true"] {
+  transform: scaleX(1);
+}
+
+.fill[data-running] {
+  animation: fill linear forwards;
+  animation-play-state: paused;
+}
+
+.fill[data-running="true"] {
+  animation-play-state: running;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pause {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pause:hover {
+  color: var(--fg);
+}
+
+.step:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
