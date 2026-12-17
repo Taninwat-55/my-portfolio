@@ -6,7 +6,7 @@ The personal site of **Ice** (Taninwat Kaewpankan), Full-stack Engineer and Crea
 
 ## The idea
 
-The site is built around one idea, *it comes into focus*. Everything starts as signal (glyphs, mono type) and crystallizes into the finished thing. The homepage runs as one sequence: a hero that asks a question ("Six projects. None of them look alike.") with the work already playing beside it, a door built from the page's own grid lines, a hall where each project resolves out of loose glyphs as you walk past it, and the answer to the hero's question.
+The site is built around one idea, *it comes into focus*. Everything starts as signal (glyphs, mono type) and crystallizes into the finished thing. The homepage runs as one sequence: a hero that asks a question ("Eight projects. None of them look alike.", the number counted from the hall) with the work already playing beside it, a door built from the page's own grid lines, a hall where each project resolves out of loose glyphs as you walk past it, and the answer to the hero's question.
 
 Case pages end with **The Making**: each project's brief and real, dated earlier versions, rebuilt from its own git history. An **Ask the site** box answers questions from the site's content and points to the right pages.
 

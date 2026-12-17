@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cases, leadCaseIds, personalInfo, siteContent } from "@/app/data";
+import { cases, leadCaseIds, personalInfo, services, siteContent } from "@/app/data";
 import { GridLines } from "@/app/world/GridLines";
 import { HookReel, type ReelItem } from "@/app/world/HookReel";
 import { SmoothScroll } from "@/app/world/SmoothScroll";
@@ -18,7 +18,7 @@ import styles from "./home.module.css";
  *
  * The hook (Ice, 2026-12-17): a visitor decides in seconds, so the first
  * screen opens a question and shows the work moving, with no loader in front.
- * Hero ("Six projects. None of them look alike.", the reel, two doors) →
+ * Hero ("Eight projects. None of them look alike.", the reel, two doors) →
  * door → the glyph hall (the evidence) → the payoff that answers the hero's
  * question → close.
  *
@@ -44,16 +44,20 @@ const NOTES: Record<string, string> = {
   racha: "Client site, wellness studio",
   lumina: "Harbour bathhouse, concept",
   saep: "Thai chef's table, concept",
+  "forste-lys": "Harbour café, concept",
+  "lag-paa-lag": "Konditori, concept",
 };
 
 // The reel's order is not the hall's. Its first frame carries the
 // first-glance verdict, so it opens on the calmest, most striking screen
 // (Lumina), then the client site, then range. Busy product UI comes later.
-const REEL_ORDER = ["lumina", "racha", "saep", "trailr", "mockmate", "bevisly"];
+// A lead case missing here still plays, at the end.
+const REEL_ORDER = ["lumina", "racha", "lag-paa-lag", "trailr", "saep", "forste-lys", "mockmate", "bevisly"];
 
 const lead = leadCaseIds.flatMap((id) => cases.filter((c) => c.id === id));
 
-const reel: ReelItem[] = REEL_ORDER.flatMap((id) => lead.filter((c) => c.id === id)).map((c) => {
+const rank = (id: string) => (REEL_ORDER.includes(id) ? REEL_ORDER.indexOf(id) : REEL_ORDER.length);
+const reel: ReelItem[] = [...lead].sort((a, b) => rank(a.id) - rank(b.id)).map((c) => {
   const poster = c.clip
     ? {
         src: `/world/${c.id}/clip-poster.webp`,
@@ -63,7 +67,25 @@ const reel: ReelItem[] = REEL_ORDER.flatMap((id) => lead.filter((c) => c.id === 
   return { id: c.id, title: c.title, note: NOTES[c.id] ?? c.tag, poster, clip: c.clip };
 });
 
-const projects = lead.map((c) => ({ id: c.id, title: c.title, sub: c.sub, tag: c.tag, image: c.images[0], clip: c.clip }));
+// The hook counts the hall's real projects, so it stays true as the work
+// grows (it said "Six" until Første Lys and Lag på Lag arrived).
+const COUNT = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const projectCount = COUNT[lead.length] ?? String(lead.length);
+
+const projects = [
+  ...lead.map((c) => ({ id: c.id, title: c.title, sub: c.sub, tag: c.tag, image: c.images[0], clip: c.clip })),
+  // The hall's last room, kept free for the next client (prototype, Ice
+  // 2026-10-31). The price is read from services, never typed here.
+  {
+    id: "yours",
+    title: "Your business, here",
+    sub: `A website for your local business, custom-built in code. ${services.offers[0].priceRange}.`,
+    tag: "Your project",
+    image: "/assets/yours/your-project.webp",
+    href: "/services",
+    linkLabel: "Build mine",
+  },
+];
 
 export default function Home() {
   return (
@@ -87,7 +109,7 @@ export default function Home() {
 
             {/* An open loop: the payoff after the hall answers it. */}
             <p className={styles.hook}>
-              <span className={styles.hookLine}>Six projects.</span>{" "}
+              <span className={styles.hookLine}>{projectCount} projects.</span>{" "}
               <span className={`${styles.hookLine} ${styles.hookSecond}`}>None of them look alike.</span>
             </p>
 
@@ -136,6 +158,8 @@ export default function Home() {
             <ul className={styles.doors}>
               <li>
                 <Link href="/services">Build mine</Link>
+                {/* The floor, so a client sees it before clicking (Ice, 2026-10-31). */}
+                <span className={styles.doorNote}>{services.offers[0].priceRange.replace("From", "from")}</span>
               </li>
               <li>
                 <Link href="/about">Hire me</Link>
