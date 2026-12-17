@@ -76,7 +76,8 @@ const HOOK: Record<Variant, { lines: [string, string]; nudge: string }> = {
 
 export default async function HookLab({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { v } = await searchParams;
-  const variant: Variant = v === "c" ? "c" : "b";
+  // C won Ice's look (2026-12-17); B stays reachable until the 5-second test.
+  const variant: Variant = v === "b" ? "b" : "c";
   const hook = HOOK[variant];
 
   return (
@@ -146,8 +147,9 @@ export default async function HookLab({ searchParams }: { searchParams: Promise<
                 Why none of them look alike
               </h2>
               <p className={styles.payoffText}>
-                A bathhouse, a chef&rsquo;s table and a film tool serve different people. Every
-                project starts from those people, never from a template.
+                Lumina is slow and quiet, because people go to a sauna to slow down. Trailr is
+                dense, because film marketers work in it all day. Each design starts from the
+                people who will use it.
               </p>
               <p className={styles.payoffSmall}>{STATEMENT}</p>
             </section>
