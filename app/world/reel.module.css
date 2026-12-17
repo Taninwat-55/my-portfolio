@@ -1,0 +1,175 @@
+/* The hero reel (HookReel): the work playing in the first screen. */
+
+.reel {
+  margin: 0;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 638;
+  border: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 280ms var(--ease-reveal);
+}
+
+/* Every poster after the first sits 1px inside the frame (hidden by the
+   border). Chrome counts a later, larger image as a new LCP until the
+   visitor interacts, and Racha's poster painted 0.3% larger than Lumina's,
+   so the reel's second cut moved LCP from 2.4 s to 10.7 s in a throttled
+   phone run (2026-12-17). The video too: Chrome counts its frames, and at
+   full size it took LCP at 11.5 s. Slightly smaller can never be the
+   largest. */
+.poster[data-first="false"],
+.video {
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+}
+
+.poster[data-on="false"],
+.video[data-on="false"] {
+  opacity: 0;
+}
+
+/* A fixed shape: count and name on the first line, the note on the second,
+   neither wrapping. Its height never changes between projects or when the
+   fonts land, so the centred hero never shifts (CLS was 0.24 when it
+   wrapped by name length). */
+.caption {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--unit) * 1.5);
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Caption and Pause side by side. Pause (44px) is shorter than the
+   two-line caption (48px), so its arrival never changes the height. */
+.head {
+  display: flex;
+  gap: var(--unit);
+  align-items: flex-start;
+  margin-top: calc(var(--unit) * 1.5);
+}
+
+.count,
+.note {
+  font-family: var(--world-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.note {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.captionLink {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--world-display);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.captionLink:hover {
+  color: var(--signal);
+}
+
+/* The full row: at 390px each step is about 40px wide, 44px tall. */
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: var(--unit) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+}
+
+/* A 44px tap target around a 2px line. */
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.fill[data-static="true"] {
+  transform: scaleX(1);
+}
+
+.fill[data-running] {
+  animation: fill linear forwards;
+  animation-play-state: paused;
+}
+
+.fill[data-running="true"] {
+  animation-play-state: running;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pause {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--world-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pause:hover {
+  color: var(--fg);
+}
+
+.step:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}

@@ -11,25 +11,14 @@ import type { ComponentType } from "react";
 export type RevealProps = {
   title: string;
   label?: string;
-  /** hero: plays once the loader is done. view: plays when scrolled into view. */
+  /** hero: plays on load (faster on a repeat visit this session). view: plays when scrolled into view. */
   trigger: "hero" | "view";
   className?: string;
-};
-
-export type ScrambleProps = {
-  text: string;
-  as?: React.ElementType;
-  className?: string;
-  trigger: "loader" | "scroll";
 };
 
 export type WorldEffects = {
   /** Signal resolving into a project's clip box. */
   Reveal: ComponentType<RevealProps>;
-  /** Signal settling into a line of type. */
-  Scramble: ComponentType<ScrambleProps>;
   /** The threshold into the work: the grid lines bending flat to tunnel to portal. */
   Door: ComponentType;
-  /** The opening log, before the hero. */
-  Loader: ComponentType;
 };

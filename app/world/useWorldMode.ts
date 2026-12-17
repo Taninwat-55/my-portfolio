@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 /**
  * Full or quiet. The world's effects are decoration, so a device that can't
  * or shouldn't run them gets the quiet world: the same page, the same type
- * and tones, with crossfades in place of WebGL and scramble.
+ * and tones, with crossfades in place of WebGL and the reel's playback.
  *
  * Quiet when any of these hold: reduced motion, data saver, under 4 GB of
  * device memory, or no WebGL2.

@@ -12,7 +12,7 @@ import { THEME_EVENT, THEME_KEY } from "./ThemeToggle";
  * The theme goes on every world page's root on mount, since each page brings
  * a new one. The once-per-session flags are set only when the inline script
  * never ran; after a hard load they're already right, and setting
- * loader-seen here would cut the first visit's loader short.
+ * loader-seen here would treat the first visit as a repeat.
  */
 export function WorldBootClient() {
   useLayoutEffect(() => {

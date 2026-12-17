@@ -4,7 +4,8 @@
  *     effects, so a reveal can hide its finished state until the glyphs take
  *     over. Without JS (or under reduced motion) it never gets set and every
  *     box, line and word simply shows.
- *   - data-loader-seen skips the loader after its first play this session.
+ *   - data-loader-seen marks a repeat world page this session (the loader is
+ *     gone since 2026-12-17; Reveal still resolves faster on a repeat visit).
  *   - a saved dark theme sets the world's tone to ink (see ThemeToggle).
  *
  * The root layout's <html> carries suppressHydrationWarning, which covers

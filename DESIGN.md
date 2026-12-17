@@ -76,9 +76,9 @@ One pair, one accent, one hairline. Components read only `--bg`, `--fg`, `--sign
 
 Two voices and one small.
 
-- **Instrument Serif** (display): names, titles, leads, big figures. The roles in the hero are sized in container units to fill exactly six columns.
+- **Instrument Serif** (display): names, titles, leads, big figures. The hero's hook line is the largest type on the page.
 - **Geist** (text): everything read at length.
-- **Geist Mono** (signal): labels, kickers, the nav, prices in receipt rows, the loader log, and the glyph field. The crystallize motion is literally mono turning into display.
+- **Geist Mono** (signal): labels, kickers, the nav, prices in receipt rows, the reel's captions, and the glyph field. The crystallize motion is literally mono turning into display.
 
 Labels are 11 to 12px mono, uppercase, tracked 0.08em, in muted. Reading text is 16 to 18px Geist at 1.6, in one column of at most 64ch.
 
@@ -96,8 +96,8 @@ The nav is plain links in the page, never sticky: Home · Work · About · Conta
 2. Two easings: expo-out for reveals, linear for scroll-scrubbed.
 3. Three durations: 200ms (UI), 600ms (reveals), 1200ms (signature).
 4. Scroll drives the big moments.
-5. Text being read never moves. The hero scramble only plays if the page is ready within 0.8s; later, the heading is already being read.
-6. Reduced motion, data saver, low memory or no WebGL2 give the quiet world: the same page, no scramble, no loader, no WebGL, crossfades only.
+5. Text being read never moves. Nothing stands between the visitor and the first frame: no loader, no scramble on the heading. The hero's reel moves; its words don't.
+6. Reduced motion, data saver, low memory or no WebGL2 give the quiet world: the same page, no reel playback, no WebGL, crossfades only.
 7. Effects pause offscreen and when the tab is hidden.
 
 ## Components

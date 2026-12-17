@@ -19,7 +19,7 @@ type Props = {
   slides?: Slide[];
   /** The small mono label in the corner (single box only). */
   label?: string;
-  /** hero: plays once the loader is done. view: plays when scrolled into view. */
+  /** hero: plays on load (faster on a repeat visit this session). view: plays when scrolled into view. */
   trigger: "hero" | "view";
   /** A wide band (the hero) instead of a 16:10 box. */
   wide?: boolean;
